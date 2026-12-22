@@ -8,4 +8,5 @@ test('recognises topics and builds revision from the text', () => {
   const r = analyse('Le cœur est un organe qui pompe le sang. Les poumons apportent de l\'oxygène au sang. Le cerveau commande tout le corps humain. Le squelette soutient les muscles du corps.');
   assert.equal(r.topics[0], 'body'); assert.ok(r.key.length >= 3 && r.blanks.length >= 2); for (const b of r.blanks) { assert.ok(b.o.includes(b.a)); assert.ok(b.q.includes('_____')); }
   assert.equal(analyse('تدور الكواكب حول الشمس. المشتري أكبر كوكب في النظام الشمسي.').topics[0], 'solar'); assert.deepEqual(analyse('Bonjour tout le monde').topics, []);
+  assert.equal(analyse('Le corps humain\n\nLe cœur est un organe qui pompe.').key[0], 'Le cœur est un organe qui pompe.');
 });

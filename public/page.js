@@ -27,9 +27,9 @@ export function analyse(text) {
   for (const [id, ks] of Object.entries(KEYS)) { const stems = ks.split(' ').map(norm); score[id] = words.filter(w => stems.some(k => k.length < 4 ? w === k : w.startsWith(k))).length; }
   for (const s of sums) score[{ eq: 'algebra', frac: 'fractions', pct: 'percent' }[s.kind] ?? 'calc'] += 1.5;
   const topics = Object.entries(score).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
-  const flat = text.replace(/-\n(?=\p{Ll})/gu, '').replace(/\s+/g, ' ').trim(), freq = {}, content = w => w.length > 4 && /^\p{L}+$/u.test(w);
+  const blocks = text.replace(/-\n(?=\p{Ll})/gu, '').split(/\n\s*\n/).map(b => b.replace(/\s+/g, ' ').trim()), freq = {}, content = w => w.length > 4 && /^\p{L}+$/u.test(w);
   words.filter(content).forEach(w => { freq[w] = (freq[w] ?? 0) + 1; });
-  const sentences = [...new Set(flat.split(/(?<=[.!?؟])\s+/))].filter(s => { const n = s.split(' ').length; return n >= 5 && n <= 45 && /[.!?؟]$/.test(s); });
+  const sentences = [...new Set(blocks.flatMap(b => b.split(/(?<=[.!?؟])\s+/)))].filter(s => { const n = s.split(' ').length; return n >= 5 && n <= 45 && /[.!?؟]$/.test(s); });
   const ranked = sentences.map((s, i) => ({ s, i, v: wordsOf(s).reduce((n, w) => n + (freq[w] ?? 0), 0) / Math.sqrt(s.split(' ').length) })).sort((a, b) => b.v - a.v);
   const key = ranked.slice(0, 4).sort((a, b) => a.i - b.i).map(x => x.s);
   const pool = [...new Set(sentences.flatMap(s => s.split(/[^\p{L}]+/u)).filter(content))], used = new Set(), blanks = [];
