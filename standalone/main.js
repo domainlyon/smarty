@@ -1,1 +1,1 @@
-import './local-api.js'; import '../public/app.js';
+import './local-api.js'; import './ocr.js'; import '../public/app.js';
