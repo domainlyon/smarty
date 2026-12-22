@@ -2,16 +2,13 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { hashPass, checkPass, newToken, hashToken, limiter } from './auth.js';
-import { SUBJECTS, LESSONS, COUNTRIES } from './content.js';
+import { SUBJECTS, LESSONS, COUNTRIES, AVATARS, ROOM } from './content.js';
 import { makeQuiz, publicView, grade } from './quiz.js';
 import { AIError } from './ai.js';
 
 const PUB = new URL('../public/', import.meta.url).pathname;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
 const LANGS = ['fr', 'ar', 'en'], MODES = ['explain', 'homework', 'practice', 'exam', 'talk', 'again', 'teach'];
-const AVATARS = ['🦊', '🐼', '🦁', '🐰', '🦉', '🐬', '🦄', '🐯'];
-// Room decorations unlock by level.
-const ROOM = [['🪴', 1], ['🛏️', 1], ['📚', 2], ['🖼️', 2], ['🔭', 3], ['🎸', 4], ['🐠', 5], ['🚀', 6], ['🏰', 8]];
 class Http extends Error { constructor(status, code) { super(code); this.status = status; } }
 const bad = c => { throw new Http(400, c); };
 const text = (v, max, code) => { v = typeof v === 'string' ? v.trim() : ''; if (!v || v.length > max) bad(code); return v; };

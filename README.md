@@ -9,6 +9,9 @@ Or try it in the browser, with nothing to install: [open in GitHub Codespaces](h
 
 Create the parent account first; the child then logs in with their username.
 
+## Single-file version
+`docs/index.html` is the whole app in one file: open it in a browser, no server needed. Progress stays in that browser; the tutor is the demo one, and the parent code is not strong protection. Rebuild with `npm run build`, check with `node test/standalone.cjs`.
+
 ## Turn on real AI
 Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY`, restart. Without it the app runs in a labelled demo mode (fixed rules, no photo reading). With it, the child's messages and photos are sent to Anthropic; the default model requires 30-day data retention. Check the provider's terms for services used by minors before launch.
 

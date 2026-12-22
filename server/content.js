@@ -54,3 +54,6 @@ export const BANK = [
   Q('matter', 'fill', ['Au niveau de la mer, l\'eau bout à ___ °C', 'عند مستوى البحر يغلي الماء في ___ درجة', 'At sea level, water boils at ___ °C'], null, '100', ['100 °C.', '100 درجة.', '100 °C.']), TF('matter', ['La vapeur d\'eau est un gaz.', 'بخار الماء غاز.', 'Water vapour is a gas.'], true, ['Oui, l\'état gazeux.', 'نعم، الحالة الغازية.', 'Yes, the gas state.']), Q('matter', 'match', ['Associe', 'صل', 'Match'], [[['glace', 'ثلج', 'ice'], ['solide', 'صلب', 'solid']], [['jus', 'عصير', 'juice'], ['liquide', 'سائل', 'liquid']], [['air', 'هواء', 'air'], ['gaz', 'غاز', 'gas']]], null, ['Trois états.', 'ثلاث حالات.', 'Three states.'], 2),
   Q('morocco', 'fill', ['Année de l\'indépendance du Maroc ?', 'سنة استقلال المغرب؟', 'Year of Moroccan independence?'], null, '1956', ['1956.', '1956.', '1956.']), Q('morocco', 'mcq', ['Qui a fondé Marrakech ?', 'من أسس مراكش؟', 'Who founded Marrakesh?'], [['Les Romains', 'الرومان', 'The Romans'], ['Les Almoravides', 'المرابطون', 'The Almoravids'], ['Les Idrissides', 'الأدارسة', 'The Idrisids']], 1, ['Au XIe siècle.', 'في القرن الحادي عشر.', 'In the 11th century.'], 2),
 ];
+export const AVATARS = ['🦊', '🐼', '🦁', '🐰', '🦉', '🐬', '🦄', '🐯'];
+// [decoration, level that unlocks it]
+export const ROOM = [['🪴', 1], ['🛏️', 1], ['📚', 2], ['🖼️', 2], ['🔭', 3], ['🎸', 4], ['🐠', 5], ['🚀', 6], ['🏰', 8]];

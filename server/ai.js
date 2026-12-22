@@ -77,7 +77,7 @@ const findLesson = text => {
   }
   return best;
 };
-const demo = {
+export const demo = {
   name: 'demo', live: false,
   async chat({ mode, text, img, lang, history }) {
     const i = I[lang], p = (...a) => a[i];
