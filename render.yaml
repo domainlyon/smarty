@@ -8,6 +8,8 @@ services:
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /api/me
+    domains:
+      - monsmarty.com
     disk:
       name: smarty-data
       mountPath: /var/data
