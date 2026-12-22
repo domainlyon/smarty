@@ -1,0 +1,19 @@
+# Render blueprint: https://render.com/deploy?repo=https://github.com/domainlyon/smarty
+services:
+  - type: web
+    name: smarty
+    runtime: node
+    region: frankfurt
+    plan: starter # a paid plan is needed for the disk that keeps the database
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/me
+    disk:
+      name: smarty-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: DB_PATH, value: /var/data/smarty.db }
+      - { key: COOKIE_SECURE, value: "1" }
+      - { key: TZ, value: Africa/Casablanca }
