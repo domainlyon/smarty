@@ -1,0 +1,32 @@
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+
+export function openDb(path) {
+  if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
+  const db = new DatabaseSync(path);
+  db.exec(`
+  PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
+  CREATE TABLE IF NOT EXISTS parents(id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, pass TEXT NOT NULL, created INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS children(id INTEGER PRIMARY KEY, parent_id INTEGER NOT NULL REFERENCES parents ON DELETE CASCADE,
+    username TEXT UNIQUE NOT NULL, pass TEXT NOT NULL, name TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'fr',
+    avatar TEXT NOT NULL DEFAULT '🦊', room TEXT NOT NULL DEFAULT '[]', xp INTEGER NOT NULL DEFAULT 0,
+    daily_minutes INTEGER NOT NULL DEFAULT 90, allow_ai INTEGER NOT NULL DEFAULT 1, allow_games INTEGER NOT NULL DEFAULT 1);
+  CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, parent_id INTEGER NOT NULL REFERENCES parents ON DELETE CASCADE,
+    child_id INTEGER REFERENCES children ON DELETE CASCADE, expires INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, child_id INTEGER NOT NULL REFERENCES children ON DELETE CASCADE,
+    kind TEXT NOT NULL, ref TEXT, xp INTEGER NOT NULL DEFAULT 0, day TEXT NOT NULL, at INTEGER NOT NULL);
+  CREATE INDEX IF NOT EXISTS ev ON events(child_id, day);
+  CREATE TABLE IF NOT EXISTS quizzes(id INTEGER PRIMARY KEY, child_id INTEGER NOT NULL REFERENCES children ON DELETE CASCADE,
+    subject TEXT NOT NULL, level INTEGER NOT NULL, source TEXT NOT NULL, questions TEXT NOT NULL,
+    correct INTEGER, total INTEGER NOT NULL, weak TEXT, at INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, child_id INTEGER NOT NULL REFERENCES children ON DELETE CASCADE,
+    mode TEXT NOT NULL, role TEXT NOT NULL, text TEXT NOT NULL, at INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS tasks(id INTEGER PRIMARY KEY, child_id INTEGER NOT NULL REFERENCES children ON DELETE CASCADE,
+    title TEXT NOT NULL, kind TEXT NOT NULL, due TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS items(id INTEGER PRIMARY KEY, child_id INTEGER NOT NULL REFERENCES children ON DELETE CASCADE,
+    kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, at INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS usage(child_id INTEGER NOT NULL REFERENCES children ON DELETE CASCADE, day TEXT NOT NULL,
+    minutes INTEGER NOT NULL DEFAULT 0, last INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(child_id, day));`);
+  return db;
+}
