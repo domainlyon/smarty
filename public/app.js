@@ -60,7 +60,7 @@ async function parent() {
   <form class="card k" id="add"><h2>${T('Ajouter un enfant', 'إضافة طفل', 'Add a child')}</h2><div class="row"><input name="name" placeholder="${T('Prénom', 'الاسم', 'First name')}">${LOCAL ? '' : html`<input name="username" placeholder="${T('Pseudo', 'اسم المستخدم', 'Username')}"><input name="password" type="password" placeholder="${T('Mot de passe', 'كلمة المرور', 'Password')}">`}<button class="go">＋</button></div></form></main>`);
   bindLang(); on('#out', logout);
   for (const c of d.children) submit('#c' + c.id, async f => { await api('PATCH', '/parent/children/' + c.id, { daily_minutes: Number(f.mins), allow_ai: !!f.ai, allow_games: !!f.games, password: f.pw }); toast('✅'); });
-  on('[data-del]', async (e, x) => { if (confirm(T(`Supprimer définitivement ${x.n} et toutes ses données ?`, `حذف ${x.n} وجميع بياناته نهائيا؟`, `Permanently delete ${x.n} and all their data?`))) { await api('DELETE', '/parent/children/' + x.del); parent(); } });
+  on('[data-del]', async (e, x) => { if (confirm(T(`Supprimer définitivement ${x.n} et toutes ses données ?`, `حذف ${x.n} وجميع بياناته نهائيا؟`, `Permanently delete ${x.n} and all their data?`))) { await api('DELETE', '/parent/children/' + x.del); await load(); } });
   submit('#add', async f => { await api('POST', '/parent/children', { ...f, lang: S.lang }); parent(); });
 }
 const PAGES = { home, me, ...study, ...play };

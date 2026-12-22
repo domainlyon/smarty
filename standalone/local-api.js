@@ -44,7 +44,7 @@ async function handle(method, url, b) {
     if (!parent) fail(401, 'login');
     if (method === 'GET') return { ai: false, children: db.children.map(k => ({ ...profile(k), stats: stats(k), minutes: [6, 5, 4, 3, 2, 1, 0].map(n => ({ day: ago(n), n: k.usage[ago(n)]?.n ?? 0 })), quizzes: finished(k).slice(-10).reverse() })) };
     if (method === 'POST') return { id: newChild(b).id };
-    if (method === 'DELETE') { drop(db.children, y); if (!db.children.length) { parent = false; db.pin = null; dispatchEvent(new Event('smarty-reload')); } return {}; }
+    if (method === 'DELETE') { drop(db.children, y); if (!db.children.length) { parent = false; db.pin = null; } return {}; }
     const k = find(db.children, y); if (!Number.isInteger(b.daily_minutes) || b.daily_minutes < 5 || b.daily_minutes > 600) bad('bad_minutes');
     k.daily_minutes = b.daily_minutes; k.allow_ai = b.allow_ai ? 1 : 0; k.allow_games = b.allow_games ? 1 : 0; return {};
   }
