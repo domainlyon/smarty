@@ -5,6 +5,8 @@ Learning app for ages 11–12 in French, Arabic (RTL) and English. Needs Node 22
     npm start        # http://localhost:3000
     npm test
 
+Or try it in the browser, with nothing to install: [open in GitHub Codespaces](https://codespaces.new/domainlyon/smarty). Its data is for testing only.
+
 Create the parent account first; the child then logs in with their username.
 
 ## Turn on real AI
